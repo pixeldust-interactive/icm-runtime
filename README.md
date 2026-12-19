@@ -2,10 +2,34 @@
 
 Build AI agents and workflows from folders of Markdown instructions and memory. A guided browser setup creates portable projects you can run with different AI providers.
 
-**Early preview · Single operator · Text workflows**  
-[Implementation specification](SPECIFICATION.md) · [Onboarding interview](ONBOARDING.md) · [Security](SECURITY.md)
+**Early preview · Single operator · Text workflows**
 
-Imagine a book project with an outline, a draft and an editorial check. Each step gets a folder containing its assignment, rules and approved memory. The runtime reads those files in order and passes each result to the next step. Replace the project with a support triage process and the same software runs it.
+[Try the demo](#try-it-in-two-minutes) · [Run privately](#run-a-private-workspace) · [Browse examples](EXAMPLES.md) · [FAQ](FAQ.md)
+
+## Why put an agent in a folder?
+
+Suppose your editor wants every chapter to cite approved notes. Where should that decision live? In ICM, put it in the project's `RULES.md`. Put the writer's assignment in `stage-02/PROMPTS.md` and save approved terminology in `MEMORY.md`. Anyone reviewing the project can see what changed, and the team can keep those decisions when it switches models.
+
+The same runtime can draft a handbook, flag invoice discrepancies or prepare a service summary. The folder defines the work. The runtime reads each assignment, calls the selected model and keeps a record for review.
+
+```mermaid
+flowchart LR
+    Q[Guided interview] --> P[Project folder]
+    P --> R[Private runtime]
+    R --> M[Selected AI provider]
+    M --> R
+    R --> O[Draft for review]
+```
+
+## Explore the documentation
+
+| I want to… | Start here |
+|---|---|
+| Understand the design | [Philosophy](PHILOSOPHY.md) · [Architecture and data flow](ARCHITECTURE.md) |
+| Set up a project | [Onboarding Q&A](ONBOARDING.md) · [Four examples](EXAMPLES.md) · [Folder reference](FOLDER-STRUCTURE.md) |
+| Operate a workspace | [Security and privacy](SECURITY.md) · [FAQ and troubleshooting](FAQ.md) |
+| Evaluate or extend the software | [Implementation specification](SPECIFICATION.md) · [Roadmap](ROADMAP.md) |
+| Contribute | [Contributor guide](CONTRIBUTING.md) · [Coding assistant instructions](AGENTS.md) |
 
 ## Try it in two minutes
 
@@ -13,6 +37,10 @@ Imagine a book project with an outline, a draft and an editorial check. Each ste
 2. Open **index.html** in a modern browser. No installation, account or API key is required.
 3. Select **Try a book example**. Change a step or add a new line.
 4. Continue to **Review**, expand the generated files and download the project ZIP.
+
+| Define the audience and deliverable | Inspect the generated assignments |
+|---|---|
+| [![Garden handbook interview with a workflow selected](docs/interview.png)](docs/interview.png) | [![Project review showing the first outline assignment and all three stages](docs/review.png)](docs/review.png) |
 
 The builder works locally. Drafts disappear when you close or reload the page. Keep exported projects private. The ZIP contains your answers and memory.
 
